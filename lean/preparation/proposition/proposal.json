@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2-group",
+      "id": "two",
+      "lean_fragment": "IsPGroup 2 G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "locally finite",
+      "id": "local",
+      "lean_fragment": "∀ S : Set G, S.Finite → Finite (Subgroup.closure S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every involution",
+      "id": "involution",
+      "lean_fragment": "∀ t : G, t ≠ 1 → t ^ 2 = 1 →\n      locallyFiniteGroup (Subgroup.centralizer ({t} : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "centralizer of every involution is locally finite",
+      "id": "centralizer",
+      "lean_fragment": "locallyFiniteGroup (Subgroup.centralizer ({t} : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is a 2-group locally finite",
+      "id": "conclusion",
+      "lean_fragment": "locallyFiniteGroup G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fbf5dee1db54ea24422fd4c703d1c359c078945",
+  "reading": {
+    "en": {
+      "contribution": "An answer would establish whether the restriction to powers of two suffices to pass from local finiteness of all involution centralizers to local finiteness of the group.",
+      "credit": "N. M. Suchkov posed Problem 20.97 in the Kourovka Notebook. The single entry is from ConjectureBench by Bespoke Labs. Related constructions by Di Siena and Henriksson concern periodic groups that have elements of odd order greater than one.",
+      "motivation": "Can a finite set generate an infinite subgroup even if every finite set commuting with a common involution generates a finite one?",
+      "statement": "Let $G$ be a $2$-group. If the centralizer of each involution in $G$ is locally finite, must $G$ be locally finite?",
+      "title": "Do locally finite involution centralizers force a 2-group to be locally finite?"
+    },
+    "zh": {
+      "contribution": "这一问要判明，把元素的阶限制为二的幂，能否由所有对合的中心化子局部有限推出全群局部有限。",
+      "credit": "N. M. Suchkov 在《考罗夫卡笔记》中提出第 20.97 题。单题记录来自 Bespoke Labs 的 ConjectureBench。Di Siena 和 Henriksson 的相关构造都涉及含有非平凡奇数阶元素的周期群。",
+      "motivation": "与某个共同对合交换的每个有限集合都生成有限子群。没有这样的共同对合时，有限集合能否生成无限子群？",
+      "statement": "设 $G$ 是一个二群。若 $G$ 中每个对合的中心化子都局部有限，$G$ 是否也局部有限？",
+      "title": "对合的中心化子都局部有限，二群本身也局部有限吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups",
+  "review_scope": {
+    "boundary_cases": "The trivial group has no involutions and is locally finite. A central involution has the whole group as its centralizer. There is no bound on the orders of the finite subgroups.",
+    "correspondence": {
+      "conclusion": "Let $G$ be a $2$-group. If the centralizer of each involution in $G$ is locally finite, must $G$ be locally finite?",
+      "correspondence": "A nonidentity element whose square is one has order two. The local finiteness condition first ranges over finite sets inside each such centralizer. In the conclusion it ranges over every finite set in the ambient group.",
+      "definitions": "IsPGroup 2 G allows a different exponent for each element. Subgroup.closure is algebraic generation. The centralizer of the singleton containing t is a subgroup with its own induced group structure.",
+      "hypotheses": "The order of each element of $G$ is a power of two. There is no requirement that one power of two be divisible by all the element orders. An involution has order exactly two. Its centralizer consists of the elements that commute with it. A group is locally finite if every finite subset generates a finite subgroup.",
+      "reviewer": "site-review-LryqS3M8V0DaxXqrPoCV7X8XG3YYcNOQjPet7KxmbcQ",
+      "scope": "No global exponent bound, finite generation or generation by involutions is assumed.",
+      "source_statement": "Is a 2-group locally finite if the centralizer of every involution is locally finite?"
+    },
+    "dependencies": "Mathlib IsPGroup, Subgroup.centralizer, Subgroup.closure, Set.Finite and Finite.",
+    "domains": "All groups, including infinite groups. The power of two may depend on the element.",
+    "nonvacuity": "The cyclic group of order two satisfies both hypotheses. An infinite direct sum of cyclic groups of order two does too.",
+    "preparer": "site-publication-9fbf5dee1db54ea24422fd4c703d1c359c078945",
+    "reviewer": "site-review-LryqS3M8V0DaxXqrPoCV7X8XG3YYcNOQjPet7KxmbcQ",
+    "source_sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de",
+    "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. M. Suchkov"
+    ],
+    "locator": "ConjectureBench, kourovka-main-20-097, statement.text, first line",
+    "path": "README.md",
+    "prior_credit": "N. M. Suchkov posed Problem 20.97 in the Kourovka Notebook. The single entry is from ConjectureBench by Bespoke Labs. Related constructions by Di Siena and Henriksson concern periodic groups that have elements of odd order greater than one.",
+    "revision": "9fbf5dee1db54ea24422fd4c703d1c359c078945",
+    "sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de"
+  },
+  "source_digest": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de",
+  "sources": {
+    "README.md": {
+      "sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.PGroup\nimport Mathlib.GroupTheory.Subgroup.Centralizer\n\ndef locallyFiniteGroup (G : Type*) [Group G] : Prop :=\n  ∀ S : Set G, S.Finite → Finite (Subgroup.closure S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G], IsPGroup 2 G →\n    (∀ t : G, t ≠ 1 → t ^ 2 = 1 →\n      locallyFiniteGroup (Subgroup.centralizer ({t} : Set G))) →\n    locallyFiniteGroup G",
+    "state": "preparing",
+    "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c"
+  },
+  "target_id": "proposition"
+}
