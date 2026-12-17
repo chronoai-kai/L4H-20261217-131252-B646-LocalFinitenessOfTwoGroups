@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c",
-      "source": {
-        "revision": "9fbf5dee1db54ea24422fd4c703d1c359c078945",
-        "path": "README.md",
-        "sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de",
-        "authors": [
-          "N. M. Suchkov"
-        ],
-        "locator": "ConjectureBench, kourovka-main-20-097, statement.text, first line",
-        "prior_credit": "N. M. Suchkov posed Problem 20.97 in the Kourovka Notebook. The single entry is from ConjectureBench by Bespoke Labs. Related constructions by Di Siena and Henriksson concern periodic groups that have elements of odd order greater than one."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a $2$-group. If the centralizer of each involution in $G$ is locally finite, must $G$ be locally finite?",
@@ -35,7 +23,43 @@
           "title": "对合的中心化子都局部有限，二群本身也局部有限吗？",
           "value": "这一问要判明，把元素的阶限制为二的幂，能否由所有对合的中心化子局部有限推出全群局部有限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The trivial group has no involutions and is locally finite. A central involution has the whole group as its centralizer. There is no bound on the orders of the finite subgroups.",
+        "correspondence": {
+          "conclusion": "Let $G$ be a $2$-group. If the centralizer of each involution in $G$ is locally finite, must $G$ be locally finite?",
+          "correspondence": "A nonidentity element whose square is one has order two. The local finiteness condition first ranges over finite sets inside each such centralizer. In the conclusion it ranges over every finite set in the ambient group.",
+          "definitions": "IsPGroup 2 G allows a different exponent for each element. Subgroup.closure is algebraic generation. The centralizer of the singleton containing t is a subgroup with its own induced group structure.",
+          "hypotheses": "The order of each element of $G$ is a power of two. There is no requirement that one power of two be divisible by all the element orders. An involution has order exactly two. Its centralizer consists of the elements that commute with it. A group is locally finite if every finite subset generates a finite subgroup.",
+          "reviewer": "site-review-LryqS3M8V0DaxXqrPoCV7X8XG3YYcNOQjPet7KxmbcQ",
+          "scope": "No global exponent bound, finite generation or generation by involutions is assumed.",
+          "source_statement": "Is a 2-group locally finite if the centralizer of every involution is locally finite?"
+        },
+        "dependencies": "Mathlib IsPGroup, Subgroup.centralizer, Subgroup.closure, Set.Finite and Finite.",
+        "domains": "All groups, including infinite groups. The power of two may depend on the element.",
+        "evidence": {
+          "audit_sha256": "1a393a83a431f0c23d014992c311abd04a812c77503fd4169a24d797775f5320",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d29c4b36aecffd1c53c7ee13c255658839b4d9b3a75d65721fcfb097892e274"
+        },
+        "nonvacuity": "The cyclic group of order two satisfies both hypotheses. An infinite direct sum of cyclic groups of order two does too.",
+        "preparer": "site-publication-9fbf5dee1db54ea24422fd4c703d1c359c078945",
+        "reviewer": "site-review-LryqS3M8V0DaxXqrPoCV7X8XG3YYcNOQjPet7KxmbcQ",
+        "source_sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de",
+        "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c"
+      },
+      "source": {
+        "authors": [
+          "N. M. Suchkov"
+        ],
+        "locator": "ConjectureBench, kourovka-main-20-097, statement.text, first line",
+        "path": "README.md",
+        "prior_credit": "N. M. Suchkov posed Problem 20.97 in the Kourovka Notebook. The single entry is from ConjectureBench by Bespoke Labs. Related constructions by Di Siena and Henriksson concern periodic groups that have elements of odd order greater than one.",
+        "revision": "9fbf5dee1db54ea24422fd4c703d1c359c078945",
+        "sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de"
+      },
+      "state": "ready",
+      "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c"
     }
   }
 }
