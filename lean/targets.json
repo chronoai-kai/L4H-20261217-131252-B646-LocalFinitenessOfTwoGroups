@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5921d817f12ff3f51530bd5c4eb5b0928d5d677c7f157de5b32b868911e96d5c",
+      "source": {
+        "revision": "9fbf5dee1db54ea24422fd4c703d1c359c078945",
+        "path": "README.md",
+        "sha256": "b30bcea08d4e1ec7fd2ca1c3e154117aefcb9a330937f8302b79560e7c0d35de",
+        "authors": [
+          "N. M. Suchkov"
+        ],
+        "locator": "ConjectureBench, kourovka-main-20-097, statement.text, first line",
+        "prior_credit": "N. M. Suchkov posed Problem 20.97 in the Kourovka Notebook. The single entry is from ConjectureBench by Bespoke Labs. Related constructions by Di Siena and Henriksson concern periodic groups that have elements of odd order greater than one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a $2$-group. If the centralizer of each involution in $G$ is locally finite, must $G$ be locally finite?",
+          "title": "Do locally finite involution centralizers force a 2-group to be locally finite?",
+          "value": "An answer would establish whether the restriction to powers of two suffices to pass from local finiteness of all involution centralizers to local finiteness of the group."
+        },
+        "zh": {
+          "statement": "设 $G$ 是一个二群。若 $G$ 中每个对合的中心化子都局部有限，$G$ 是否也局部有限？",
+          "title": "对合的中心化子都局部有限，二群本身也局部有限吗？",
+          "value": "这一问要判明，把元素的阶限制为二的幂，能否由所有对合的中心化子局部有限推出全群局部有限。"
+        }
+      }
+    }
+  }
 }
