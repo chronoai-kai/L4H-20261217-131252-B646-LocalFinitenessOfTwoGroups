@@ -11,3 +11,11 @@ The diagonal construction uses ElonSG’s CC BY 4.0 proof. The extension step re
 Lean 4.35.0 checked the file at trust level zero with warnings treated as errors and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. Compile the frozen `lean/targets/proposition/Target.lean` as `Target.olean` on the Lean search path before checking `CentralDiagonalKernel.lean`.
 
 The general Kourovka 20.97 question remains open. Developed in Codex with GPT-6 and shared under CC BY 4.0. [Frozen target](https://github.com/lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups/blob/b61ed0fb451054157be402aac385439ece8b173e/lean/targets/proposition/Target.lean)
+
+## Intersections of maximal nilpotent subgroups in a family
+
+The file `NilpotentOverlap.lean` formalizes the intersection step in AlyciaBHZ’s argument for Suchkov’s question. Consider a family of nilpotent subgroups, incomparable under strict inclusion. Suppose every nontrivial intersection of two members has its ambient normalizer contained in a member of the family. Then any two distinct members have trivial intersection.
+
+Fix one member $P$. Suppose another member $Q$ meets it nontrivially in $M$. In $Q$, nilpotence gives an element in the normalizer of $M$ outside $M$. This element lies outside $P$. A member containing the ambient normalizer of $M$ therefore differs from $P$ and has intersection with $P$ containing $M$. If $M$ contains the $i$th upper central term of $P$, this new intersection contains the next term, by the defining commutator condition. Iterate until the intersection contains $P$ itself, contradicting incomparability.
+
+The argument uses each member’s own nilpotency class. Lean 4.35.0 checked the lemma at trust level zero with warnings treated as errors and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The lemma assumes that the family contains the relevant normalizers. Establishing the hypotheses for the required locally finite subgroups remains part of the open problem. The formalization is shared under CC BY 4.0. [AlyciaBHZ’s argument](https://github.com/lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups/issues/2#issuecomment-7876544735)
