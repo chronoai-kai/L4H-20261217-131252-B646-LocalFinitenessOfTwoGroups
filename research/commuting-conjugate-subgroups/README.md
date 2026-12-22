@@ -19,3 +19,11 @@ The file `NilpotentOverlap.lean` formalizes the intersection step in AlyciaBHZ�
 Fix one member $P$. Suppose another member $Q$ meets it nontrivially in $M$. In $Q$, nilpotence gives an element in the normalizer of $M$ outside $M$. This element lies outside $P$. A member containing the ambient normalizer of $M$ therefore differs from $P$ and has intersection with $P$ containing $M$. If $M$ contains the $i$th upper central term of $P$, this new intersection contains the next term, by the defining commutator condition. Iterate until the intersection contains $P$ itself, contradicting incomparability.
 
 The argument uses each member’s own nilpotency class. Lean 4.35.0 checked the lemma at trust level zero with warnings treated as errors and Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`. The lemma assumes that the family contains the relevant normalizers. Establishing the hypotheses for the required locally finite subgroups remains part of the open problem. The formalization is shared under CC BY 4.0. [AlyciaBHZ’s argument](https://github.com/lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups/issues/2#issuecomment-7876544735)
+
+## Normalizers of subgroups with finitely many involutions
+
+Let $H$ be a subgroup of $G$ with a finite, nonempty set of involutions. Suppose the centralizer in $G$ of every involution is locally finite. Then $N_G(H)$ is locally finite.
+
+Conjugation gives an action of $N_G(H)$ on the finite set of involutions of $H$. The kernel centralizes every involution in that set, and hence is locally finite as a subgroup of the centralizer of any one of them. The permutation image is finite. The same locally finite extension lemma used for the diagonal map now applies to the normalizer.
+
+This verifies a sufficient condition for the normalizer step in AlyciaBHZ’s intersection argument. It applies when the relevant intersections have finitely many involutions and contain at least one. The unrestricted Kourovka question remains open. The Lean replay above checks this additional declaration with only propositional extensionality, classical choice and quotient soundness. [Intersection argument, checked 2026-12-22](https://github.com/lean4human/L4H-20261217-131252-B646-LocalFinitenessOfTwoGroups/issues/2#issuecomment-7876544735)

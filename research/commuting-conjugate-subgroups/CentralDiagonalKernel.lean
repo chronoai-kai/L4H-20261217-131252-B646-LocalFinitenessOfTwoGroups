@@ -1,6 +1,7 @@
 import Target
 import Mathlib.Algebra.Group.Pointwise.Set.Finite
 import Mathlib.Algebra.Group.Subgroup.Pointwise
+import Mathlib.Data.Finite.Perm
 import Mathlib.GroupTheory.Schreier
 import Mathlib.Tactic.Group
 
@@ -139,6 +140,52 @@ theorem locallyFinite_of_commuting_involution_conjugate
   exact locally_finite_of_kernel_and_target f
     (locallyFinite_commutative_pGroup ((hp.to_subgroup A).to_subgroup f.ker)) localC
 
+/-- The set of nonidentity elements whose square is one. -/
+def Involutions (A : Type*) [Group A] :=
+  {x : A // x ≠ 1 ∧ x ^ 2 = 1}
+
+private def involutionPerm {A : Type*} [Group A] (e : MulAut A) : Equiv.Perm (Involutions A) :=
+  e.toEquiv.subtypeEquiv fun x => by
+    change (x ≠ 1 ∧ x ^ 2 = 1) ↔ (e x ≠ 1 ∧ (e x) ^ 2 = 1)
+    simp [← map_pow]
+
+private def involutionAction (A : Type*) [Group A] : MulAut A →* Equiv.Perm (Involutions A) where
+  toFun := involutionPerm
+  map_one' := by ext x; rfl
+  map_mul' e u := by ext x; rfl
+
+/-- The normalizer of a subgroup with a finite, nonempty set of involutions is
+locally finite if the ambient centralizers of involutions are locally finite. -/
+theorem locallyFinite_normalizer_of_finite_involutions
+    {G : Type*} [Group G] (H : Subgroup G) [Finite (Involutions H)]
+    (t : Involutions H)
+    (localC : ∀ x : G, x ≠ 1 → x ^ 2 = 1 →
+      locallyFiniteGroup (centralizer ({x} : Set G))) :
+    locallyFiniteGroup (normalizer (H : Set G)) := by
+  let f := (involutionAction H).comp H.normalizerMonoidHom
+  let ambient : f.ker →* G := (normalizer (H : Set G)).subtype.comp f.ker.subtype
+  have fixed (g : f.ker) : ambient g * (t.val : G) = (t.val : G) * ambient g := by
+    have value := congrArg (fun perm : Equiv.Perm (Involutions H) => ((perm t).val : G))
+      (MonoidHom.mem_ker.mp g.property)
+    change ambient g * (t.val : G) * (ambient g)⁻¹ = (t.val : G) at value
+    exact eq_mul_inv_iff_mul_eq.mp value.symm |>.symm
+  let restricted : f.ker →* centralizer ({(t.val : G)} : Set G) :=
+    ambient.codRestrict _ (fun g => by
+      rw [mem_centralizer_singleton_iff]
+      exact fixed g)
+  have inj : Function.Injective restricted := by
+    intro a b equal
+    have same : ambient a = ambient b :=
+      congrArg (fun x : centralizer ({(t.val : G)} : Set G) => (x : G)) equal
+    exact Subtype.ext (Subtype.ext same)
+  have tne : (t.val : G) ≠ 1 := fun eq => t.property.1 (Subtype.ext eq)
+  have tsquare : (t.val : G) ^ 2 = 1 := congrArg Subtype.val t.property.2
+  have kernelLF := locallyFinite_of_embedding restricted inj (localC _ tne tsquare)
+  have imageLF : locallyFiniteGroup (Equiv.Perm (Involutions H)) := fun _ _ => inferInstance
+  exact locally_finite_of_kernel_and_target f kernelLF imageLF
+
 end LocalFinitenessOfTwoGroups
 
 #print axioms LocalFinitenessOfTwoGroups.locallyFinite_of_commuting_involution_conjugate
+
+#print axioms LocalFinitenessOfTwoGroups.locallyFinite_normalizer_of_finite_involutions
